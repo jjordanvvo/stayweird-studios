@@ -114,8 +114,8 @@
       </div>
       <a class="logo" href="/" aria-label="${esc(S.brand)} home"><img class="logo--dark" src="/images/logo-black.png" alt="${esc(S.brand)}"><img class="logo--light" src="/images/logo-white.png" alt=""></a>
       <div class="header__right">
-        <a class="nav-link only-lg" href="/contact">${I.user}Account</a>
-        <a class="icon only-sm" href="/contact" aria-label="Account">${I.user}</a>
+        <a class="nav-link only-lg" href="/account" data-acct>${I.user}<span data-acct-label>Account</span></a>
+        <a class="icon only-sm" href="/account" data-acct aria-label="Account">${I.user}</a>
         <button class="cart-btn icon" data-open="cart" aria-label="Cart">${I.bag}<span class="only-lg" data-count>0</span></button>
       </div>
     </header>
@@ -129,7 +129,8 @@
         <div class="mmenu__body">
           <details><summary>Shop ${I.down}</summary>${shopLinks.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}</details>
           <a class="mmenu__link" href="/shop?c=new-items">New Items</a>
-          <a class="mmenu__link" href="/contact">Account</a>
+          <a class="mmenu__link" href="/early-access">Early Access</a>
+          <a class="mmenu__link" href="/account" data-acct><span data-acct-label>Account</span></a>
         </div>
       </aside>
       <aside class="drawer drawer--cart" id="panel-cart" aria-label="Cart">
@@ -150,7 +151,7 @@
       </section>
       <footer class="footer">
         ${acc("Customer Service", [["Contact Us", "/contact"], ["Shipping & Returns", "/shipping"], ["Size Guide", "/size-guide"]])}
-        ${acc("Menu", [...shopLinks, ["New Items", "/shop?c=new-items"], ["About", "/about"]])}
+        ${acc("Menu", [...shopLinks, ["New Items", "/shop?c=new-items"], ["Early Access", "/early-access"], ["About", "/about"]])}
         ${acc("Policies", [["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["Refund Policy", "/shipping"]])}
         <div class="footer__bottom"><a href="${S.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a><span>© ${new Date().getFullYear()} ${esc(S.brand)}</span></div>
       </footer>`;
@@ -273,7 +274,18 @@
     }
   }
 
+  /* ---------- Account state: one /api/me call per page; pages use window.SW_me ---------- */
+  window.SW_me = fetch("/api/me", { credentials: "same-origin" }).then((r) => r.json()).then((j) => j.user || null).catch(() => null);
+  function accountLinks() {
+    window.SW_me.then((u) => {
+      if (!u) return;
+      $$("[data-acct]").forEach((a) => { a.href = "/early-access"; a.setAttribute("aria-label", "Early access"); });
+      $$("[data-acct-label]").forEach((el) => (el.textContent = "Early Access"));
+    });
+  }
+
   layout();
+  accountLinks();
   bind();
   renderCart();
   updateHeader();
