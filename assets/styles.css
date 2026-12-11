@@ -6,8 +6,8 @@
   --text: #1a1a1a;
   --muted: #8a8a8a;
   --line: #e2e2e2;
-  --card: #cfcfcf;        /* product card background */
-  --card-2: #e6e6e6;
+  --card: #e8e8e8;        /* product card background (matches product photo backdrop) */
+  --card-2: #e8e8e8;
   --sale: #c8321e;
   --font: Helvetica, Arial, sans-serif;
   --ann-h: 30px;
@@ -321,3 +321,7 @@ svg { flex: none; }
 /* "New Releases": clean Helvetica/Arial bold, a little heavier, no distress */
 .block__title { font-family: Helvetica, Arial, sans-serif; font-weight: 700; letter-spacing: .02em; filter: none; -webkit-text-stroke: 1.2px currentColor; paint-order: stroke fill; }
 @media (max-width: 860px) { .block__title { -webkit-text-stroke: .7px currentColor; } }
+/* Product photos are 3:4, show them uncropped */
+.pdp__gallery .ph { aspect-ratio: 3/4; }
+@media (max-width: 860px) { .pdp__gallery .ph { aspect-ratio: 3/4; } }
+.recs .card__media { aspect-ratio: 3/4; }

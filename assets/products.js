@@ -7,11 +7,11 @@
   - collections: which menu categories the product shows up in.
 */
 window.SW_PRODUCTS = [
-  { id: "sw-flannel", name: "SW Plaid Flannel", price: 120, sizes: ["S", "M", "L", "XL", "XXL"], soldOut: [], collections: ["tops", "new-items", "best-sellers"], images: [], placeholderCount: 4,
+  { id: "sw-flannel", name: "SW Plaid Flannel", price: 120, sizes: ["S", "M", "L", "XL", "XXL"], soldOut: [], collections: ["tops", "new-items", "best-sellers"], images: ["/images/products/flannel-1.jpg", "/images/products/flannel-2.jpg", "/images/products/flannel-3.jpg", "/images/products/flannel-4.jpg", "/images/products/flannel-5.jpg", "/images/products/flannel-6.jpg"],
     description: "Black and brown flannel with a light fade and a semi-cropped fit. Features light paint splatter and patchwork stitching." },
-  { id: "charcoal-baggy-sweatpants", name: "Charcoal Baggy Sweatpants", price: 80, sizes: ["S", "M", "L", "XL", "XXL"], soldOut: [], collections: ["bottoms", "new-items", "best-sellers"], images: [], placeholderCount: 4,
+  { id: "charcoal-baggy-sweatpants", name: "Charcoal Baggy Sweatpants", price: 80, sizes: ["S", "M", "L", "XL", "XXL"], soldOut: [], collections: ["bottoms", "new-items", "best-sellers"], images: ["/images/products/sweatpants-1.jpg", "/images/products/sweatpants-2.jpg", "/images/products/sweatpants-3.jpg", "/images/products/sweatpants-4.jpg", "/images/products/sweatpants-5.jpg"],
     description: "Charcoal grey sweatpants with a light wash and a baggy fit. Features hidden zippers, patchwork stitching and an elastic waistband." },
-  { id: "charcoal-three-quarter-shorts", name: "Charcoal 3/4 Shorts", price: 80, sizes: ["S", "M", "L", "XL", "XXL"], soldOut: [], collections: ["bottoms", "new-items", "best-sellers"], images: [], placeholderCount: 4,
+  { id: "charcoal-three-quarter-shorts", name: "Charcoal 3/4 Shorts", price: 80, sizes: ["S", "M", "L", "XL", "XXL"], soldOut: [], collections: ["bottoms", "new-items", "best-sellers"], images: ["/images/products/shorts-1.jpg", "/images/products/shorts-2.jpg", "/images/products/shorts-3.jpg", "/images/products/shorts-4.jpg", "/images/products/shorts-5.jpg"],
     description: "Charcoal grey 3/4-length shorts. Features hidden zippers, patchwork stitching and an elastic waistband." }
 ];
 
