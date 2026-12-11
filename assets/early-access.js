@@ -16,7 +16,7 @@
 
   const done = (no, already) => {
     f.hidden = true;
-    $("#ea-no").textContent = "#" + String(no).padStart(3, "0");
+    $("#ea-no").textContent = no ? "#" + String(no).padStart(3, "0") : "You're in";
     $("#ea-msg").textContent = already ? "You're already on the list. We'll text and email you before the next drop." : "You're on the list. We'll text and email you before the next drop goes public.";
     $("#ea-done").hidden = false;
   };

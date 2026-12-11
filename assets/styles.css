@@ -348,3 +348,7 @@ svg { flex: none; }
 .ea__no { font-size: 34px; font-weight: 800; line-height: 1; }
 .ea__since { font-size: 12px; color: #bbb; text-transform: uppercase; letter-spacing: 1px; }
 .ea .btn--inline { margin-top: 6px; }
+
+.legal ul { margin: 0 0 12px 20px; color: #444; }
+.legal li { margin-bottom: 6px; }
+.legal a { text-decoration: underline; }

@@ -247,10 +247,17 @@
       $("#search-none").textContent = q && !res.length ? `No results for “${q}”` : "";
     });
 
-    $("#news-form").addEventListener("submit", (e) => {
+    $("#news-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      $("#news-msg").textContent = "Thanks for joining! Check your inbox for your code.";
-      e.target.reset();
+      const f = e.target, msg = $("#news-msg"), btn = f.querySelector("button");
+      btn.disabled = true; msg.textContent = "";
+      try {
+        const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: f.querySelector("input").value }) });
+        let j = {}; try { j = await r.json(); } catch (x) {}
+        if (r.ok) { msg.textContent = "Thanks for joining! Check your inbox."; f.reset(); }
+        else msg.textContent = j.error || "Something went wrong. Try again.";
+      } catch (x) { msg.textContent = "Couldn't connect. Check your internet and try again."; }
+      btn.disabled = false;
     });
 
     const h = $("#header");
