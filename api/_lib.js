@@ -1,5 +1,4 @@
-/* Shared helpers for the account API. Files starting with "_" are not routes on Vercel. */
-const crypto = require("crypto");
+/* Shared helpers for the early-access API. Files starting with "_" are not routes on Vercel. */
 
 // Upstash Redis over REST (works with the Vercel "Upstash for Redis" integration or a direct Upstash database).
 const RURL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
@@ -14,50 +13,12 @@ async function redis(...cmd) {
 }
 
 const send = (res, code, data) => { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(data)); };
-const notReady = (res) => send(res, 503, { error: "Accounts are being set up. Check back soon." });
+const notReady = (res) => send(res, 503, { error: "The early access list opens very soon. Check back shortly." });
 
 function body(req) {
   if (req.body && typeof req.body === "object") return req.body;
   try { return JSON.parse(req.body || "{}"); } catch (e) { return {}; }
 }
-
-/* Passwords: scrypt with a random salt per user */
-function hashPassword(pw) {
-  const salt = crypto.randomBytes(16).toString("hex");
-  return salt + ":" + crypto.scryptSync(pw, salt, 64).toString("hex");
-}
-function checkPassword(pw, stored) {
-  const [salt, hash] = String(stored).split(":");
-  if (!salt || !hash) return false;
-  const a = Buffer.from(hash, "hex"), b = crypto.scryptSync(pw, salt, 64);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
-
-/* Sessions: random token in an HttpOnly cookie, stored in Redis for 30 days */
-const COOKIE = "sw_s", TTL = 60 * 60 * 24 * 30;
-function cookieToken(req) {
-  const m = (req.headers.cookie || "").match(/(?:^|;\s*)sw_s=([a-f0-9]{64})/);
-  return m ? m[1] : null;
-}
-async function startSession(res, email) {
-  const token = crypto.randomBytes(32).toString("hex");
-  await redis("SET", "sess:" + token, email, "EX", TTL);
-  res.setHeader("Set-Cookie", `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${TTL}`);
-}
-async function endSession(req, res) {
-  const t = cookieToken(req);
-  if (t) await redis("DEL", "sess:" + t);
-  res.setHeader("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
-}
-async function currentUser(req) {
-  const t = cookieToken(req);
-  if (!t) return null;
-  const email = await redis("GET", "sess:" + t);
-  if (!email) return null;
-  const raw = await redis("GET", "user:" + email);
-  return raw ? JSON.parse(raw) : null;
-}
-const publicUser = (u) => ({ name: u.name, email: u.email, instagram: u.instagram || "", size: u.size || "", memberNo: u.memberNo, createdAt: u.createdAt, earlyAccess: true });
 
 /* Basic abuse limit: N attempts per IP per 10 minutes */
 async function limited(req, bucket, max) {
@@ -70,4 +31,14 @@ async function limited(req, bucket, max) {
 
 const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 254;
 
-module.exports = { ready, redis, send, notReady, body, hashPassword, checkPassword, startSession, endSession, currentUser, publicUser, limited, validEmail };
+/* Phone → E.164. US numbers: 10 digits, or 11 starting with 1. Others must start with + and have 8–15 digits. */
+function normalizePhone(p) {
+  const raw = String(p || "").trim();
+  const d = raw.replace(/\D/g, "");
+  if (raw.startsWith("+")) return d.length >= 8 && d.length <= 15 ? "+" + d : null;
+  if (d.length === 10) return "+1" + d;
+  if (d.length === 11 && d[0] === "1") return "+" + d;
+  return null;
+}
+
+module.exports = { ready, redis, send, notReady, body, limited, validEmail, normalizePhone };

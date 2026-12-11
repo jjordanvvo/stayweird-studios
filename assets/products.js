@@ -28,6 +28,6 @@ window.SW_SETTINGS = {
   brand: "Stay Weird Studios",
   freeShipping: 0, // 0 = free shipping on every order (first drop). Set e.g. 150 to require a minimum again.
   bundleDiscount: 0.15, // "Frequently bought together" discount
-  announcements: ["Free shipping on our first drop", "Create an account for early access", "New drop out now"],
+  announcements: ["Free shipping on our first drop", "Sign up for early access", "New drop out now"],
   instagram: "https://instagram.com/"
 };

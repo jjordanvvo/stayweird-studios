@@ -4,17 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Early Access | Stay Weird Studios</title>
-<meta name="description" content="Members get early access to every Stay Weird Studios drop.">
+<meta name="description" content="Get early access to every Stay Weird Studios drop. Sign up with your email and phone.">
 <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
 <main>
-<div class="page ea" id="ea">
+<div class="page auth" id="ea">
   <h1>Early Access</h1>
-  <div id="ea-body"><p class="auth__hint">Loading…</p></div>
+  <p class="auth__lead">Get every drop <b>before it goes public</b>. Sign up and we'll text and email you first.</p>
+
+  <form class="auth__form" id="ea-form" novalidate>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+    <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required></label>
+    <label class="auth__check"><input type="checkbox" name="smsConsent" required> <span id="consent-text">Text me about drops. By checking this box, you agree to receive recurring automated marketing texts from Stay Weird Studios at the number provided. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out, HELP for help. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</span></label>
+    <p class="auth__err" role="alert"></p>
+    <button class="btn" type="submit">Get early access</button>
+  </form>
+
+  <div class="ea__done" id="ea-done" hidden>
+    <div class="ea__card">
+      <div class="ea__brand">STAY WEIRD STUDIOS</div>
+      <div class="ea__no" id="ea-no"></div>
+      <div class="ea__since">Early access</div>
+    </div>
+    <p id="ea-msg"></p>
+    <a class="btn btn--inline" href="/shop">Shop the current drop</a>
+  </div>
 </div>
 </main>
 <script src="/assets/products.js"></script>
 <script src="/assets/app.js"></script>
-<script src="/assets/account.js"></script>
+<script src="/assets/early-access.js"></script>
 </body></html>

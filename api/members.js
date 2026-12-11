@@ -1,5 +1,5 @@
 /*
-  Owner-only export of every account as a CSV spreadsheet.
+  Owner-only export of the early access list as a CSV spreadsheet.
   Open: https://<site>/api/members?key=YOUR_ADMIN_KEY   (set ADMIN_KEY in Vercel → Settings → Environment Variables)
   Add &format=json for JSON. Disabled until ADMIN_KEY is set.
 */
@@ -14,21 +14,21 @@ module.exports = async (req, res) => {
   if (!ok) return L.send(res, 404, { error: "Not found" });
   if (!L.ready()) return L.notReady(res);
   try {
-    const emails = (await L.redis("LRANGE", "members", 0, -1)) || [];
+    const emails = (await L.redis("LRANGE", "signups", 0, -1)) || [];
     const rows = [];
     for (let i = 0; i < emails.length; i += 100) {
       const chunk = emails.slice(i, i + 100);
-      const raws = await L.redis("MGET", ...chunk.map((e) => "user:" + e));
-      raws.forEach((r) => { if (r) { const u = JSON.parse(r); delete u.hash; rows.push(u); } });
+      const raws = await L.redis("MGET", ...chunk.map((e) => "signup:" + e));
+      raws.forEach((r) => { if (r) rows.push(JSON.parse(r)); });
     }
-    if (req.query && req.query.format === "json") return L.send(res, 200, { count: rows.length, members: rows });
-    const cols = ["memberNo", "name", "email", "instagram", "size", "emailOptIn", "createdAt"];
-    // Prefix ' to anything a spreadsheet could read as a formula, then quote if needed.
+    if (req.query && req.query.format === "json") return L.send(res, 200, { count: rows.length, signups: rows });
+    const cols = ["memberNo", "email", "phone", "smsConsent", "createdAt", "consentText"];
+    // Prefix ' to anything a spreadsheet could read as a formula (phone numbers start with +), then quote if needed.
     const cell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const csv = [cols.join(","), ...rows.map((u) => cols.map((c) => cell(u[c])).join(","))].join("\n");
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
-    res.setHeader("Content-Disposition", 'attachment; filename="stay-weird-members.csv"');
+    res.setHeader("Content-Disposition", 'attachment; filename="stay-weird-early-access.csv"');
     res.setHeader("Cache-Control", "no-store");
     return res.end(csv);
   } catch (e) {
